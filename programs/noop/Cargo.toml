@@ -3,7 +3,7 @@ name = "tpl-noop"
 version = "0.2.1"
 description = "Trezoaplex Fork of Trezoa Program Library No-op Program"
 authors = ["Trezoaplex Developers <dev@metaplex.com>"]
-repository = "https://github.com/metaplex-foundation/tpl-account-compression"
+repository = "https://github.com/trezoaplex-foundation/tpl-account-compression"
 license-file = "../../LICENSE"
 edition = "2021"
 
