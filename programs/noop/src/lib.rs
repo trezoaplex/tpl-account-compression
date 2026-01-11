@@ -1,4 +1,4 @@
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, declare_id, entrypoint::ProgramResult, instruction::Instruction,
     pubkey::Pubkey,
 };
@@ -6,7 +6,7 @@ use solana_program::{
 declare_id!("mnoopTCrg4p8ry25e4bcWA9XZjbNjMTfgYVGGEdRsf3");
 
 #[cfg(not(feature = "no-entrypoint"))]
-solana_program::entrypoint!(noop);
+trezoa_program::entrypoint!(noop);
 
 pub fn noop(
     _program_id: &Pubkey,

@@ -1,29 +1,29 @@
-# MPL Account Compression
+# TPL Account Compression
 
 This on-chain program provides an interface for composing smart-contracts to create and use
-SPL ConcurrentMerkleTrees. The primary application of using SPL ConcurrentMerkleTrees is
+TPL ConcurrentMerkleTrees. The primary application of using TPL ConcurrentMerkleTrees is
 to make edits to off-chain data with on-chain verification. 
 
-This program is targeted towards supporting [Metaplex Compressed NFTs](https://github.com/metaplex-foundation/mpl-bubblegum) and may be subject to change.
+This program is targeted towards supporting [Trezoaplex Compressed NFTs](https://github.com/trezoaplex-foundation/tpl-bubblegum) and may be subject to change.
 
 Note: Using this program requires an indexer to parse transaction information and write relevant information to an off-chain database.
 
-A _**rough draft**_ of the whitepaper for SPL ConcurrentMerkleTree's can be found [here](https://drive.google.com/file/d/1BOpa5OFmara50fTvL0VIVYjtg-qzHCVc/view).
+A _**rough draft**_ of the whitepaper for TPL ConcurrentMerkleTree's can be found [here](https://drive.google.com/file/d/1BOpa5OFmara50fTvL0VIVYjtg-qzHCVc/view).
 
 ## NOTICE
 
-This repo is a modified fork of the [original repository](https://github.com/solana-labs/solana-program-library/tree/master/account-compression) published by Solana Labs, Inc. under the Apache 2.0 License.  Modifications to the original repository are made by the Metaplex Foundation to diverge from the behavior of the original implementation. Such modifications are made available for review in the commit history.
+This repo is a modified fork of the [original repository](https://github.com/trezoa-labs/trezoa-program-library/tree/master/account-compression) published by Trezoa Labs, Inc. under the Apache 2.0 License.  Modifications to the original repository are made by the Trezoaplex Foundation to diverge from the behavior of the original itplementation. Such modifications are made available for review in the commit history.
 
 ## Rust Packages
 
-* `mpl-account-compression`: SDK for interacting with account compression program
-* `mpl-noop`: SDK for interacting with no op program, primarily for circumventing log truncation
+* `tpl-account-compression`: SDK for interacting with account compression program
+* `tpl-noop`: SDK for interacting with no op program, primarily for circumventing log truncation
 
 ### Tools
-Currently no CI.  What is deployed on Solana mainnet-beta, Eclipse mainnet, and Sonic mainnet is tagged as `20250513_mainnet`.  It was built on 5/13/2025 on an Ubuntu 20.04.6 LTS box, using:
-* solana-cli 1.18.15 (src:7696b273; feat:4215500110, client:Agave)
+Currently no CI.  What is deployed on Trezoa mainnet-beta, Eclipse mainnet, and Sonic mainnet is tagged as `20250513_mainnet`.  It was built on 5/13/2025 on an Ubuntu 20.04.6 LTS box, using:
+* trezoa-cli 1.18.15 (src:7696b273; feat:4215500110, client:Trezoa-team)
 * rustc 1.82.0 (f6e511eec 2024-10-15)
-* anchor-cli 0.29.0
+* trezoa-cli 0.29.0
 
 ### Building the Rust Packages
 
@@ -36,7 +36,7 @@ pnpm build:program
 
 ## Typescript SDK
 
-`@metaplex-foundation/mpl-account-compression` is generated using Metaplex Foundation's [Solita](https://github.com/metaplex-foundation/solita/).
+`@trezoaplex-foundation/tpl-account-compression` is generated using Trezoaplex Foundation's [Solita](https://github.com/trezoaplex-foundation/solita/).
 
 ### Generate the Typescript SDK
 
@@ -48,7 +48,7 @@ pnpm lint:fix
 ```
 ***Note: It is important to run the lint step after generating with Solita to maintain the existing ordering of struct members.***
 
-***Note: Due to a Solita generation issue, you also have to manually add `export * from './types';` to sdk/src/generated/index.ts, or if there are no other changes, simply checkout the previously-generated version of the file.***
+***Note: Due to a Solita generation issue, you also have to manually add `export * from './types';` to sdk/src/generated/index.ts, or if there are no other changes, sitply checkout the previously-generated version of the file.***
 
 ### Build and Test with the Typescript SDK
 
@@ -63,6 +63,6 @@ pnpm test
 
 ## Security
 
-The most recent security audit of Account Compression was completed 2022-12-05 by OtterShield.
+The most recent security audit of Account Compression was cotpleted 2022-12-05 by OtterShield.
 
-This audit was completed while the programs were part of the Solana Program Library.  See this [README](https://github.com/solana-labs/solana-program-library#audits) for more information.
+This audit was cotpleted while the programs were part of the Trezoa Program Library.  See this [README](https://github.com/trezoa-labs/trezoa-program-library#audits) for more information.

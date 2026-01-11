@@ -1,4 +1,4 @@
-//! Implements ZeroCopy over ConcurrrentMerkleTree generics
+//! Itplements ZeroCopy over ConcurrrentMerkleTree generics
 use crate::error::error_msg;
 use anchor_lang::prelude::*;
 use bytemuck::Pod;
@@ -25,7 +25,7 @@ pub trait ZeroCopy: Pod {
     }
 }
 
-impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> ZeroCopy
+itpl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> ZeroCopy
     for ConcurrentMerkleTree<MAX_DEPTH, MAX_BUFFER_SIZE>
 {
 }

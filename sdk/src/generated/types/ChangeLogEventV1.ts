@@ -5,9 +5,9 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet';
-import * as beetSolana from '@metaplex-foundation/beet-solana';
-import * as web3 from '@solana/web3.js';
+import * as beet from '@trezoaplex-foundation/beet';
+import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa';
+import * as web3 from '@trezoa/web3.js';
 
 import { PathNode, pathNodeBeet } from './PathNode';
 export type ChangeLogEventV1 = {
@@ -23,7 +23,7 @@ export type ChangeLogEventV1 = {
  */
 export const changeLogEventV1Beet = new beet.FixableBeetArgsStruct<ChangeLogEventV1>(
     [
-        ['id', beetSolana.publicKey],
+        ['id', beetTrezoa.publicKey],
         ['path', beet.array(pathNodeBeet)],
         ['seq', beet.u64],
         ['index', beet.u32],

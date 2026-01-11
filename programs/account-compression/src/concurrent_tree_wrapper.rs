@@ -1,9 +1,9 @@
 //! This module provides a wrapper around the `ConcurrentMerkleTree` struct from
 //! the `spl_concurrent_merkle_tree` crate. It provides a set of functions that
-//! can be called from the Anchor program to interact with the tree.
+//! can be called from the Trezoa program to interact with the tree.
 //! The functions are used to initialize the tree, set a leaf, fill empty or
 //! append a leaf, and prove a leaf. As the tree is generic over the depth and
-//! buffer size, the functions are implemented using macros that infer the depth
+//! buffer size, the functions are itplemented using macros that infer the depth
 //! and buffer size from the header information stored on-chain. Usage of the
 //! macros directly is discouraged, as they have huge match statements with
 //! every case taking it's own stack frame. Instead, use the exported functions
@@ -11,7 +11,7 @@
 //! avoid the stack frame explosion.
 
 pub use crate::error::AccountCompressionError;
-/// Exported for Anchor / Solita
+/// Exported for Trezoa / Solita
 pub use spl_concurrent_merkle_tree::{
     concurrent_merkle_tree::{
         ConcurrentMerkleTree, FillEmptyOrAppendArgs, InitializeWithRootArgs, ProveLeafArgs,

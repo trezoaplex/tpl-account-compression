@@ -1,4 +1,4 @@
-import type { Commitment, Connection, GetAccountInfoConfig, PublicKey } from '@solana/web3.js';
+import type { Commitment, Connection, GetAccountInfoConfig, PublicKey } from '@trezoa/web3.js';
 import { BN } from 'bn.js';
 
 import { ConcurrentMerkleTreeHeaderDataV1, concurrentMerkleTreeHeaderDataV1Beet } from '../generated';

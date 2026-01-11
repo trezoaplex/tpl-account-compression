@@ -1,10 +1,10 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 
-export const MPL_NOOP_ADDRESS = 'mnoopTCrg4p8ry25e4bcWA9XZjbNjMTfgYVGGEdRsf3';
-export const MPL_NOOP_PROGRAM_ID = new PublicKey(MPL_NOOP_ADDRESS);
+export const TPL_NOOP_ADDRESS = 'mnoopTCrg4p8ry25e4bcWA9XZjbNjMTfgYVGGEdRsf3';
+export const TPL_NOOP_PROGRAM_ID = new PublicKey(TPL_NOOP_ADDRESS);
 
 /**
- * DepthSizePair is a valid (`maxDepth`, `maxBufferSize`) tuple for an SPL ConcurrentMerkleTree
+ * DepthSizePair is a valid (`maxDepth`, `maxBufferSize`) tuple for an TPL ConcurrentMerkleTree
  * Only the tuples listed in {@link ALL_DEPTH_SIZE_PAIRS} are valid for
  * creating a new {@link ConcurrentMerkleTreeAccount}.
  */

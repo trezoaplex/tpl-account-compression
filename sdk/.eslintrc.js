@@ -1,5 +1,5 @@
 module.exports = {
-    extends: ['turbo', '@solana/eslint-config-solana', '@solana/eslint-config-solana/jest'],
+    extends: ['turbo', '@trezoa/eslint-config-trezoa', '@trezoa/eslint-config-trezoa/jest'],
     overrides: [
         {
             files: ['tests/**.ts'],

@@ -1,6 +1,6 @@
 #![allow(clippy::arithmetic_side_effects)]
 use {
-    solana_program::keccak::hashv,
+    trezoa_program::keccak::hashv,
     std::{cell::RefCell, collections::VecDeque, iter::FromIterator, rc::Rc},
 };
 
@@ -31,13 +31,13 @@ pub fn recompute(mut leaf: Node, proof: &[Node], index: u32) -> Node {
     leaf
 }
 
-// Off-chain implementation to keep track of nodes
+// Off-chain itplementation to keep track of nodes
 pub struct MerkleTree {
     pub leaf_nodes: Vec<Rc<RefCell<TreeNode>>>,
     pub root: Node,
 }
 
-impl MerkleTree {
+itpl MerkleTree {
     /// Calculates updated root from the passed leaves
     pub fn new(leaves: &[Node]) -> Self {
         let mut leaf_nodes = vec![];
@@ -168,7 +168,7 @@ pub struct TreeNode {
     id: u128,
 }
 
-impl TreeNode {
+itpl TreeNode {
     pub fn new(
         node: Node,
         left: Rc<RefCell<TreeNode>>,

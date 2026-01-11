@@ -1,30 +1,30 @@
-//! SPL Account Compression is an on-chain program that exposes an interface to manipulating SPL ConcurrentMerkleTrees
+//! TPL Account Compression is an on-chain program that exposes an interface to manipulating TPL ConcurrentMerkleTrees
 //!
 //! A buffer of proof-like changelogs is stored on-chain that allow multiple proof-based writes to succeed within the same slot.
-//! This is accomplished by fast-forwarding out-of-date (or possibly invalid) proofs based on information stored in the changelogs.
+//! This is accotplished by fast-forwarding out-of-date (or possibly invalid) proofs based on information stored in the changelogs.
 //! See a copy of the whitepaper [here](https://drive.google.com/file/d/1BOpa5OFmara50fTvL0VIVYjtg-qzHCVc/view)
 //!
-//! To circumvent proof size restrictions stemming from Solana transaction size restrictions,
-//! SPL Account Compression also provides the ability to cache the upper most leaves of the
+//! To circumvent proof size restrictions stemming from Trezoa transaction size restrictions,
+//! TPL Account Compression also provides the ability to cache the upper most leaves of the
 //! concurrent merkle tree. This is called the "canopy", and is stored at the end of the
 //! ConcurrentMerkleTreeAccount. More information can be found in the initialization instruction
 //! documentation.
 //!
-//! While SPL ConcurrentMerkleTrees can generically store arbitrary information,
-//! one exemplified use-case is the [Bubblegum](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/bubblegum) contract,
-//! which uses SPL-Compression to store encoded information about NFTs.
-//! The use of SPL-Compression within Bubblegum allows for:
+//! While TPL ConcurrentMerkleTrees can generically store arbitrary information,
+//! one exetplified use-case is the [Bubblegum](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/bubblegum) contract,
+//! which uses TPL-Compression to store encoded information about NFTs.
+//! The use of TPL-Compression within Bubblegum allows for:
 //! - up to 1 billion NFTs to be stored in a single account on-chain (>10,000x decrease in on-chain cost)
 //! - up to 2048 concurrent updates per slot
 //!
-//! Operationally, SPL ConcurrentMerkleTrees **must** be supplemented by off-chain indexers to cache information
+//! Operationally, TPL ConcurrentMerkleTrees **must** be supplemented by off-chain indexers to cache information
 //! about leafs and to power an API that can supply up-to-date proofs to allow updates to the tree.
-//! All modifications to SPL ConcurrentMerkleTrees are settled on the Solana ledger via instructions against the SPL Compression contract.
-//! A production-ready indexer (Plerkle) can be found in the [Metaplex program library](https://github.com/metaplex-foundation/digital-asset-validator-plugin)
+//! All modifications to TPL ConcurrentMerkleTrees are settled on the Trezoa ledger via instructions against the TPL Compression contract.
+//! A production-ready indexer (Plerkle) can be found in the [Trezoaplex program library](https://github.com/trezoaplex-foundation/digital-asset-validator-plugin)
 
 use anchor_lang::{
     prelude::*,
-    solana_program::sysvar::{clock::Clock, rent::Rent},
+    trezoa_program::sysvar::{clock::Clock, rent::Rent},
 };
 use borsh::{BorshDeserialize, BorshSerialize};
 
@@ -49,7 +49,7 @@ use crate::state::{
     merkle_tree_get_size, ConcurrentMerkleTreeHeader, CONCURRENT_MERKLE_TREE_HEADER_SIZE_V1,
 };
 
-/// Exported for Anchor / Solita
+/// Exported for Trezoa / Solita
 pub use spl_concurrent_merkle_tree::{
     concurrent_merkle_tree::{ConcurrentMerkleTree, FillEmptyOrAppendArgs},
     error::ConcurrentMerkleTreeError,
@@ -58,7 +58,7 @@ pub use spl_concurrent_merkle_tree::{
 
 declare_id!("mcmt6YrQEMKw8Mw43FmpRLmf7BqRnFMKmAcbxE3xkAW");
 
-/// Context for initializing a new SPL ConcurrentMerkleTree
+/// Context for initializing a new TPL ConcurrentMerkleTree
 #[derive(Accounts)]
 pub struct Initialize<'info> {
     #[account(zero)]
@@ -91,7 +91,7 @@ pub struct Modify<'info> {
     pub noop: Program<'info, Noop>,
 }
 
-/// Context for validating a provided proof against the SPL ConcurrentMerkleTree.
+/// Context for validating a provided proof against the TPL ConcurrentMerkleTree.
 /// Throws an error if provided proof is invalid.
 #[derive(Accounts)]
 pub struct VerifyLeaf<'info> {
@@ -127,19 +127,19 @@ pub struct CloseTree<'info> {
 }
 
 #[program]
-pub mod mpl_account_compression {
+pub mod tpl_account_compression {
     use super::*;
 
     /// Creates a new merkle tree with maximum leaf capacity of `power(2, max_depth)`
     /// and a minimum concurrency limit of `max_buffer_size`.
     ///
     /// Concurrency limit represents the # of replace instructions that can be successfully
-    /// executed with proofs dated for the same root. For example, a maximum buffer size of 1024
+    /// executed with proofs dated for the same root. For exatple, a maximum buffer size of 1024
     /// means that a minimum of 1024 replaces can be executed before a new proof must be
     /// generated for the next replace instruction.
     ///
     /// Concurrency limit should be determined by empirically testing the demand for
-    /// state built on top of SPL Compression.
+    /// state built on top of TPL Compression.
     ///
     /// For instructions on enabling the canopy, see [canopy].
     pub fn init_empty_merkle_tree(
@@ -365,9 +365,9 @@ pub mod mpl_account_compression {
     /// This instruction allows the tree's `authority` to append a new leaf to the tree
     /// without having to supply a proof.
     ///
-    /// Learn more about SPL
+    /// Learn more about TPL
     /// ConcurrentMerkleTree
-    /// [here](https://github.com/solana-labs/solana-program-library/tree/master/libraries/concurrent-merkle-tree)
+    /// [here](https://github.com/trezoa-labs/trezoa-program-library/tree/master/libraries/concurrent-merkle-tree)
     pub fn append(ctx: Context<Modify>, leaf: [u8; 32]) -> Result<()> {
         require_eq!(
             *ctx.accounts.merkle_tree.owner,

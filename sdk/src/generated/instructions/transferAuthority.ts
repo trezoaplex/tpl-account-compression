@@ -5,9 +5,9 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet';
-import * as beetSolana from '@metaplex-foundation/beet-solana';
-import * as web3 from '@solana/web3.js';
+import * as beet from '@trezoaplex-foundation/beet';
+import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa';
+import * as web3 from '@trezoa/web3.js';
 
 /**
  * @category Instructions
@@ -29,7 +29,7 @@ export const transferAuthorityStruct = new beet.BeetArgsStruct<
 >(
     [
         ['instructionDiscriminator', beet.uniformFixedSizeArray(beet.u8, 8)],
-        ['newAuthority', beetSolana.publicKey],
+        ['newAuthority', beetTrezoa.publicKey],
     ],
     'TransferAuthorityInstructionArgs',
 );

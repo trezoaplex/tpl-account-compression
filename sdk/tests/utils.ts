@@ -1,5 +1,5 @@
-import { AnchorProvider } from '@coral-xyz/anchor';
-import { ComputeBudgetProgram, Connection,Keypair, SendTransactionError, Signer, Transaction, TransactionInstruction } from '@solana/web3.js';
+import { AnchorProvider } from '@coral-xyz/trezoa';
+import { ComputeBudgetProgram, Connection,Keypair, SendTransactionError, Signer, Transaction, TransactionInstruction } from '@trezoa/web3.js';
 import * as crypto from 'crypto';
 
 import { createAllocTreeIx, createAppendIx, createInitEmptyMerkleTreeIx, ValidDepthSizePair } from '../src';

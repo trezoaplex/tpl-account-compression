@@ -1,7 +1,7 @@
-import { Connection, PublicKey, SystemProgram, TransactionInstruction } from '@solana/web3.js';
+import { Connection, PublicKey, SystemProgram, TransactionInstruction } from '@trezoa/web3.js';
 
 import { getConcurrentMerkleTreeAccountSize } from '../accounts';
-import { MPL_NOOP_PROGRAM_ID, ValidDepthSizePair } from '../constants';
+import { TPL_NOOP_PROGRAM_ID, ValidDepthSizePair } from '../constants';
 import {
     createAppendInstruction,
     createCloseEmptyTreeInstruction,
@@ -47,7 +47,7 @@ export function createInitEmptyMerkleTreeIx(
         {
             authority: authority,
             merkleTree,
-            noop: MPL_NOOP_PROGRAM_ID,
+            noop: TPL_NOOP_PROGRAM_ID,
         },
         depthSizePair,
     );
@@ -72,7 +72,7 @@ export function createReplaceIx(
             {
                 authority: authority,
                 merkleTree,
-                noop: MPL_NOOP_PROGRAM_ID,
+                noop: TPL_NOOP_PROGRAM_ID,
             },
             {
                 index: proof.leafIndex,
@@ -101,7 +101,7 @@ export function createAppendIx(
         {
             authority: authority,
             merkleTree,
-            noop: MPL_NOOP_PROGRAM_ID,
+            noop: TPL_NOOP_PROGRAM_ID,
         },
         {
             leaf: Array.from(newLeaf),

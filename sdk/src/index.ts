@@ -1,7 +1,7 @@
 export * from './generated';
 export {
-    PROGRAM_ADDRESS as MPL_ACCOUNT_COMPRESSION_ADDRESS,
-    PROGRAM_ID as MPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
+    PROGRAM_ADDRESS as TPL_ACCOUNT_COMPRESSION_ADDRESS,
+    PROGRAM_ID as TPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
 } from './generated';
 export * from './instructions';
 export * from './accounts';

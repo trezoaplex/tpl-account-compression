@@ -1,8 +1,8 @@
 import { strict as assert } from 'node:assert';
 
-import { AnchorProvider } from '@coral-xyz/anchor';
-import NodeWallet from '@coral-xyz/anchor/dist/cjs/nodewallet';
-import { Connection, Keypair, PublicKey } from '@solana/web3.js';
+import { AnchorProvider } from '@coral-xyz/trezoa';
+import NodeWallet from '@coral-xyz/trezoa/dist/cjs/nodewallet';
+import { Connection, Keypair, PublicKey } from '@trezoa/web3.js';
 
 import { ALL_DEPTH_SIZE_PAIRS, ConcurrentMerkleTreeAccount, getConcurrentMerkleTreeAccountSize } from '../../src';
 import { emptyNode, MerkleTree } from '../../src/merkle-tree';
@@ -86,7 +86,7 @@ describe('ConcurrentMerkleTreeAccount tests', () => {
     describe('Test deserialization for available depth-size pairs', () => {
         it('Test all pairs', async () => {
             for (const depthSizePair of ALL_DEPTH_SIZE_PAIRS) {
-                // Airdrop enough SOL to cover tree creation
+                // Airdrop enough TRZ to cover tree creation
                 const size = getConcurrentMerkleTreeAccountSize(depthSizePair.maxDepth, depthSizePair.maxBufferSize);
                 const rent = await connection.getMinimumBalanceForRentExemption(size, 'confirmed');
                 const airdropId = await connection.requestAirdrop(payer, rent + 5000 * 2);
@@ -118,7 +118,7 @@ describe('ConcurrentMerkleTreeAccount tests', () => {
             const maxBufferSize = 2048;
 
             for (let canopyDepth = 1; canopyDepth <= 14; canopyDepth++) {
-                // Airdrop enough SOL to cover tree creation
+                // Airdrop enough TRZ to cover tree creation
                 const size = getConcurrentMerkleTreeAccountSize(maxDepth, maxBufferSize, canopyDepth);
                 const rent = await connection.getMinimumBalanceForRentExemption(size, 'confirmed');
                 const airdropId = await connection.requestAirdrop(payer, rent + 5000 * 2);

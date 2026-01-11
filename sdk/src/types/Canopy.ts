@@ -1,4 +1,4 @@
-import * as beet from '@metaplex-foundation/beet';
+import * as beet from '@trezoaplex-foundation/beet';
 
 /**
  * Canopy fields necessary for deserializing an on-chain Canopy

@@ -1,8 +1,8 @@
 import { strict as assert } from 'node:assert';
 
-import { AnchorProvider } from '@coral-xyz/anchor';
-import NodeWallet from '@coral-xyz/anchor/dist/cjs/nodewallet';
-import { Connection, Keypair, PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { AnchorProvider } from '@coral-xyz/trezoa';
+import NodeWallet from '@coral-xyz/trezoa/dist/cjs/nodewallet';
+import { Connection, Keypair, PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 import { BN } from 'bn.js';
 import * as crypto from 'crypto';
 
@@ -167,7 +167,7 @@ describe('Account Compression', () => {
         });
     });
 
-    describe('Examples transferring authority', () => {
+    describe('Exatples transferring authority', () => {
         const authorityKeypair = Keypair.generate();
         const authority = authorityKeypair.publicKey;
         const randomSignerKeypair = Keypair.generate();
@@ -212,7 +212,7 @@ describe('Account Compression', () => {
             const proof = offChainTree.getProof(replaceIndex);
             const replaceIx = createReplaceIx(cmt, randomSigner, newLeaf, proof);
 
-            // Airdrop the random signer some sol
+            // Airdrop the random signer some trz
             await connection.confirmTransaction(
                 {
                     signature: await connection.requestAirdrop(randomSigner, 1e10),
@@ -339,7 +339,7 @@ describe('Account Compression', () => {
             assert(splCMT.getCurrentBufferIndex() === 0, 'Not all changes were processed');
         });
 
-        it('Random attacker fails to fake the existence of a leaf by autocompleting proof', async () => {
+        it('Random attacker fails to fake the existence of a leaf by autocotpleting proof', async () => {
             const maliciousLeafHash = crypto.randomBytes(32);
             const maliciousLeafHash1 = crypto.randomBytes(32);
             const nodeProof: Buffer[] = [];
@@ -347,7 +347,7 @@ describe('Account Compression', () => {
                 nodeProof.push(Buffer.alloc(32));
             }
 
-            // Root - make this nonsense so it won't match what's in ChangeLog, thus forcing proof autocompletion
+            // Root - make this nonsense so it won't match what's in ChangeLog, thus forcing proof autocotpletion
             const replaceIx = createReplaceIx(cmt, payer, maliciousLeafHash1, {
                 leaf: maliciousLeafHash,
                 leafIndex: 0,

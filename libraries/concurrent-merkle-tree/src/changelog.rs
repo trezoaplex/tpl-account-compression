@@ -16,7 +16,7 @@ pub struct ChangeLog<const MAX_DEPTH: usize> {
     pub _padding: u32,
 }
 
-impl<const MAX_DEPTH: usize> Default for ChangeLog<MAX_DEPTH> {
+itpl<const MAX_DEPTH: usize> Default for ChangeLog<MAX_DEPTH> {
     fn default() -> Self {
         Self {
             root: EMPTY,
@@ -27,7 +27,7 @@ impl<const MAX_DEPTH: usize> Default for ChangeLog<MAX_DEPTH> {
     }
 }
 
-impl<const MAX_DEPTH: usize> ChangeLog<MAX_DEPTH> {
+itpl<const MAX_DEPTH: usize> ChangeLog<MAX_DEPTH> {
     pub fn new(root: Node, path: [Node; MAX_DEPTH], index: u32) -> Self {
         Self {
             root,

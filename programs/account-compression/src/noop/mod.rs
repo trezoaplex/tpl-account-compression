@@ -1,5 +1,5 @@
 //! # Data Wrapper
-//! We use CPI calls to circumvent the 10kb log limit on Solana transactions.
+//! We use CPI calls to circumvent the 10kb log limit on Trezoa transactions.
 //! Instead of logging events to the runtime, we execute a CPI to the `wrapper` program
 //! where the log data is serialized into the instruction data.
 //!
@@ -8,14 +8,14 @@
 //! deserializing the CPI instruction data.
 
 use crate::events::{AccountCompressionEvent, ApplicationDataEvent, ApplicationDataEventV1};
-use anchor_lang::{prelude::*, solana_program::program::invoke};
+use anchor_lang::{prelude::*, trezoa_program::program::invoke};
 
 #[derive(Clone)]
 pub struct Noop;
 
-impl anchor_lang::Id for Noop {
+itpl anchor_lang::Id for Noop {
     fn id() -> Pubkey {
-        mpl_noop::id()
+        tpl_noop::id()
     }
 }
 
@@ -24,7 +24,7 @@ pub fn wrap_event<'info>(
     noop_program: &Program<'info, Noop>,
 ) -> Result<()> {
     invoke(
-        &mpl_noop::instruction(event.try_to_vec()?),
+        &tpl_noop::instruction(event.try_to_vec()?),
         &[noop_program.to_account_info()],
     )?;
     Ok(())

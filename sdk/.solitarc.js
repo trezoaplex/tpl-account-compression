@@ -6,8 +6,8 @@ const sdkDir = path.join(__dirname, 'src', 'generated');
 const binaryInstallDir = path.join(__dirname, '..', 'target', 'solita');
 
 module.exports = {
-    idlGenerator: 'anchor',
-    programName: 'mpl_account_compression',
+    idlGenerator: 'trezoa',
+    programName: 'tpl_account_compression',
     programId: 'mcmt6YrQEMKw8Mw43FmpRLmf7BqRnFMKmAcbxE3xkAW',
     idlDir,
     sdkDir,

@@ -5,9 +5,9 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet';
-import * as beetSolana from '@metaplex-foundation/beet-solana';
-import * as web3 from '@solana/web3.js';
+import * as beet from '@trezoaplex-foundation/beet';
+import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa';
+import * as web3 from '@trezoa/web3.js';
 export type ConcurrentMerkleTreeHeaderDataV1 = {
     authority: web3.PublicKey;
     creationSlot: beet.bignum;
@@ -25,7 +25,7 @@ export const concurrentMerkleTreeHeaderDataV1Beet =
         [
             ['maxBufferSize', beet.u32],
             ['maxDepth', beet.u32],
-            ['authority', beetSolana.publicKey],
+            ['authority', beetTrezoa.publicKey],
             ['creationSlot', beet.u64],
             ['padding', beet.uniformFixedSizeArray(beet.u8, 6)],
         ],

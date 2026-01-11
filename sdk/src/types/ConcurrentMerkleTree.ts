@@ -1,6 +1,6 @@
-import * as beet from '@metaplex-foundation/beet';
-import * as beetSolana from '@metaplex-foundation/beet-solana';
-import { PublicKey } from '@solana/web3.js';
+import * as beet from '@trezoaplex-foundation/beet';
+import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa';
+import { PublicKey } from '@trezoa/web3.js';
 
 import { Path, pathBeetFactory } from './Path';
 
@@ -19,8 +19,8 @@ export type ChangeLogInternal = {
 const changeLogBeetFactory = (maxDepth: number) => {
     return new beet.BeetArgsStruct<ChangeLogInternal>(
         [
-            ['root', beetSolana.publicKey],
-            ['pathNodes', beet.uniformFixedSizeArray(beetSolana.publicKey, maxDepth)],
+            ['root', beetTrezoa.publicKey],
+            ['pathNodes', beet.uniformFixedSizeArray(beetTrezoa.publicKey, maxDepth)],
             ['index', beet.u32],
             ['_padding', beet.u32],
         ],

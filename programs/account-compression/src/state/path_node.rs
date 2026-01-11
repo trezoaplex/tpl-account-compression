@@ -7,7 +7,7 @@ pub struct PathNode {
     pub index: u32,
 }
 
-impl PathNode {
+itpl PathNode {
     pub fn new(tree_node: Node, index: u32) -> Self {
         Self {
             node: tree_node,

@@ -1,6 +1,6 @@
 use anchor_lang::{
     prelude::*,
-    solana_program::{msg, program_error::ProgramError},
+    trezoa_program::{msg, program_error::ProgramError},
 };
 use bytemuck::PodCastError;
 use spl_concurrent_merkle_tree::error::ConcurrentMerkleTreeError;
@@ -23,7 +23,7 @@ pub enum AccountCompressionError {
     #[msg("Issue zero copying concurrent merkle tree data")]
     ZeroCopyError,
 
-    /// See [ConcurrentMerkleTreeHeader](/mpl_account_compression/state/struct.ConcurrentMerkleTreeHeader.html) for valid configuration options.
+    /// See [ConcurrentMerkleTreeHeader](/tpl_account_compression/state/struct.ConcurrentMerkleTreeHeader.html) for valid configuration options.
     #[msg("An unsupported max depth or max buffer size constant was provided")]
     ConcurrentMerkleTreeConstantsError,
 
@@ -49,13 +49,13 @@ pub enum AccountCompressionError {
     LeafIndexOutOfBounds,
 }
 
-impl From<&ConcurrentMerkleTreeError> for AccountCompressionError {
+itpl From<&ConcurrentMerkleTreeError> for AccountCompressionError {
     fn from(_error: &ConcurrentMerkleTreeError) -> Self {
         AccountCompressionError::ConcurrentMerkleTreeError
     }
 }
 
-pub fn error_msg<T>(data_len: usize) -> impl Fn(PodCastError) -> ProgramError {
+pub fn error_msg<T>(data_len: usize) -> itpl Fn(PodCastError) -> ProgramError {
     move |_: PodCastError| -> ProgramError {
         msg!(
             "Failed to load {}. Size is {}, expected {}",

@@ -7,7 +7,7 @@ use {
         path::Path,
     },
     bytemuck::{Pod, Zeroable},
-    log_compute, solana_logging,
+    log_compute, trezoa_logging,
 };
 
 /// Enforce constraints on max depth and buffer size
@@ -33,7 +33,7 @@ fn check_leaf_index(leaf_index: u32, max_depth: usize) -> Result<(), ConcurrentM
 /// In a normal merkle tree, only the first tree operation will succeed because
 /// the following operations will have proofs for the unmodified tree state.
 /// ConcurrentMerkleTree avoids this by storing a buffer of modified nodes
-/// (`change_logs`) which allows it to implement fast-forwarding of concurrent
+/// (`change_logs`) which allows it to itplement fast-forwarding of concurrent
 /// merkle tree operations.
 ///
 /// As long as the concurrent merkle tree operations
@@ -49,7 +49,7 @@ fn check_leaf_index(leaf_index: u32, max_depth: usize) -> Result<(), ConcurrentM
 ///
 /// An additional key property of ConcurrentMerkleTree is support for
 /// [append](ConcurrentMerkleTree::append) operations, which do not require any
-/// proofs to be passed. This is accomplished by keeping track of the
+/// proofs to be passed. This is accotplished by keeping track of the
 /// proof to the rightmost leaf in the tree (`rightmost_proof`).
 ///
 /// The `ConcurrentMerkleTree` is a generic struct that may be interacted with
@@ -73,16 +73,16 @@ pub struct ConcurrentMerkleTree<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: u
     pub rightmost_proof: Path<MAX_DEPTH>,
 }
 
-unsafe impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Zeroable
+unsafe itpl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Zeroable
     for ConcurrentMerkleTree<MAX_DEPTH, MAX_BUFFER_SIZE>
 {
 }
-unsafe impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Pod
+unsafe itpl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Pod
     for ConcurrentMerkleTree<MAX_DEPTH, MAX_BUFFER_SIZE>
 {
 }
 
-impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Default
+itpl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Default
     for ConcurrentMerkleTree<MAX_DEPTH, MAX_BUFFER_SIZE>
 {
     fn default() -> Self {
@@ -130,7 +130,7 @@ pub struct ProveLeafArgs {
     pub index: u32,
 }
 
-impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
+itpl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
     ConcurrentMerkleTree<MAX_DEPTH, MAX_BUFFER_SIZE>
 {
     pub fn new() -> Self {
@@ -197,7 +197,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
         self.buffer_size = 1;
         self.rightmost_proof = rightmost_proof;
         if args.root != recompute(args.rightmost_leaf, &proof, args.index) {
-            solana_logging!("Proof failed to verify");
+            trezoa_logging!("Proof failed to verify");
             return Err(ConcurrentMerkleTreeError::InvalidProof);
         }
         Ok(args.root)
@@ -223,7 +223,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
     /// Returns the most recent changelog
     pub fn get_change_log(&self) -> Box<ChangeLog<MAX_DEPTH>> {
         if !self.is_initialized() {
-            solana_logging!("Tree is not initialized, returning default change log");
+            trezoa_logging!("Tree is not initialized, returning default change log");
             return Box::<ChangeLog<MAX_DEPTH>>::default();
         }
         Box::new(self.change_logs[self.active_index as usize])
@@ -248,7 +248,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
         }
 
         if args.index > self.rightmost_proof.index {
-            solana_logging!(
+            trezoa_logging!(
                 "Received an index larger than the rightmost index {} > {}",
                 args.index,
                 self.rightmost_proof.index
@@ -260,14 +260,14 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
             let valid_root =
                 self.check_valid_leaf(args.current_root, args.leaf, &mut proof, args.index, true)?;
             if !valid_root {
-                solana_logging!("Proof failed to verify");
+                trezoa_logging!("Proof failed to verify");
                 return Err(ConcurrentMerkleTreeError::InvalidProof);
             }
             Ok(())
         }
     }
 
-    /// Only used to initialize right most path for a completely empty tree.
+    /// Only used to initialize right most path for a cotpletely empty tree.
     #[inline(always)]
     fn initialize_tree_from_append(
         &mut self,
@@ -423,7 +423,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
         mut changelog_buffer_index: u64,
         use_full_buffer: bool,
     ) -> bool {
-        solana_logging!(
+        trezoa_logging!(
             "Fast-forwarding proof, starting index {}",
             changelog_buffer_index
         );
@@ -481,7 +481,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
             Some(matching_changelog_index) => (matching_changelog_index, false),
             None => {
                 if allow_inferred_proof {
-                    solana_logging!("Failed to find root in change log -> replaying full buffer");
+                    trezoa_logging!("Failed to find root in change log -> replaying full buffer");
                     (
                         self.active_index.wrapping_sub(self.buffer_size - 1) & mask as u64,
                         true,
@@ -513,11 +513,11 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
         leaf_index: u32,
     ) -> bool {
         if !self.is_initialized() {
-            solana_logging!("Tree is not initialized, returning false");
+            trezoa_logging!("Tree is not initialized, returning false");
             return false;
         }
         if check_leaf_index(leaf_index, MAX_DEPTH).is_err() {
-            solana_logging!("Leaf index out of bounds for max_depth");
+            trezoa_logging!("Leaf index out of bounds for max_depth");
             return false;
         }
         recompute(leaf, proof, leaf_index) == self.get_root()
@@ -536,10 +536,10 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
         leaf_index: u32,
         allow_inferred_proof: bool,
     ) -> Result<Node, ConcurrentMerkleTreeError> {
-        solana_logging!("Active Index: {}", self.active_index);
-        solana_logging!("Rightmost Index: {}", self.rightmost_proof.index);
-        solana_logging!("Buffer Size: {}", self.buffer_size);
-        solana_logging!("Leaf Index: {}", leaf_index);
+        trezoa_logging!("Active Index: {}", self.active_index);
+        trezoa_logging!("Rightmost Index: {}", self.rightmost_proof.index);
+        trezoa_logging!("Buffer Size: {}", self.buffer_size);
+        trezoa_logging!("Leaf Index: {}", leaf_index);
         let valid_root =
             self.check_valid_leaf(current_root, leaf, proof, leaf_index, allow_inferred_proof)?;
         if !valid_root {
@@ -549,7 +549,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
         Ok(self.update_buffers_from_proof(new_leaf, proof, leaf_index))
     }
 
-    /// Implements circular addition for changelog buffer index
+    /// Itplements circular addition for changelog buffer index
     fn update_internal_counters(&mut self) {
         let mask: usize = MAX_BUFFER_SIZE - 1;
         self.active_index += 1;
@@ -576,7 +576,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize>
                 );
             } else {
                 assert!(index == self.rightmost_proof.index);
-                solana_logging!("Appending rightmost leaf");
+                trezoa_logging!("Appending rightmost leaf");
                 self.rightmost_proof.proof.copy_from_slice(proof);
                 self.rightmost_proof.index = index + 1;
                 self.rightmost_proof.leaf = change_log.get_leaf();

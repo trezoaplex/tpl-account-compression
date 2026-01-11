@@ -10,7 +10,7 @@ pub struct Path<const MAX_DEPTH: usize> {
     pub _padding: u32,
 }
 
-impl<const MAX_DEPTH: usize> Default for Path<MAX_DEPTH> {
+itpl<const MAX_DEPTH: usize> Default for Path<MAX_DEPTH> {
     fn default() -> Self {
         Self {
             proof: [Node::default(); MAX_DEPTH],

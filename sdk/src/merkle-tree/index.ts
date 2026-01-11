@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import pkg from 'js-sha3';
 import * as Collections from 'typescript-collections';
 const { keccak_256 } = pkg;

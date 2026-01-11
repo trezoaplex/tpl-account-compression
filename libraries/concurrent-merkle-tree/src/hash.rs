@@ -1,6 +1,6 @@
 use {
     crate::node::{empty_node, Node},
-    solana_program::keccak::hashv,
+    trezoa_program::keccak::hashv,
 };
 
 /// Recomputes root of the Merkle tree from Node & proof
@@ -30,7 +30,7 @@ pub fn fill_in_proof<const MAX_DEPTH: usize>(
     proof_vec: &[Node],
     full_proof: &mut [Node; MAX_DEPTH],
 ) {
-    solana_logging!("Attempting to fill in proof");
+    trezoa_logging!("Attempting to fill in proof");
     if !proof_vec.is_empty() {
         full_proof[..proof_vec.len()].copy_from_slice(proof_vec);
     }
