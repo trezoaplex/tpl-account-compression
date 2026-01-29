@@ -62,7 +62,7 @@
     "@trezoa/web3.js": "^1.95.2"
   },
   "devDependencies": {
-    "@coral-xyz/trezoa": "^0.29.0",
+    "@trezoa-xyz/trezoa": "^0.29.0",
     "@trezoaplex-foundation/rustbin": "^0.3.5",
     "@trezoaplex-foundation/solita": "0.20.1",
     "@trezoa/eslint-config-trezoa": "^3.0.3",

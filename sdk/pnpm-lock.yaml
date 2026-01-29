@@ -25,7 +25,7 @@ dependencies:
     version: 1.3.3
 
 devDependencies:
-  '@coral-xyz/trezoa':
+  '@trezoa-xyz/trezoa':
     specifier: ^0.29.0
     version: 0.29.0
   '@trezoaplex-foundation/rustbin':
@@ -454,11 +454,11 @@ packages:
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
     dev: true
 
-  /@coral-xyz/trezoa@0.29.0:
+  /@trezoa-xyz/trezoa@0.29.0:
     resolution: {integrity: sha512-eny6QNG0WOwqV0zQ7cs/b1tIuzZGmP7U7EcH+ogt4Gdbl8HDmIYVMh/9aTmYZPaFWjtUaI8qSn73uYEXWfATdA==}
     engines: {node: '>=11'}
     dependencies:
-      '@coral-xyz/borsh': 0.29.0(@trezoa/web3.js@1.95.3)
+      '@trezoa-xyz/borsh': 0.29.0(@trezoa/web3.js@1.95.3)
       '@noble/hashes': 1.5.0
       '@trezoa/web3.js': 1.95.3
       bn.js: 5.2.1
@@ -478,7 +478,7 @@ packages:
       - utf-8-validate
     dev: true
 
-  /@coral-xyz/borsh@0.29.0(@trezoa/web3.js@1.95.3):
+  /@trezoa-xyz/borsh@0.29.0(@trezoa/web3.js@1.95.3):
     resolution: {integrity: sha512-s7VFVa3a0oqpkuRloWVPdCK7hMbAMY270geZOGfCnaqexrP5dTIpbEHL33req6IYPPJ0hYa71cdvJ1h6V55/oQ==}
     engines: {node: '>=10'}
     peerDependencies:

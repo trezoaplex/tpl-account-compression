@@ -1,5 +1,5 @@
 [package]
-name = "spl-concurrent-merkle-tree"
+name = "tpl-concurrent-merkle-tree"
 version = "0.3.0"
 description = "Trezoa Program Library Concurrent Merkle Tree"
 authors = ["Trezoa Labs Maintainers <maintainers@trezoalabs.com>"]
@@ -9,7 +9,7 @@ edition = "2021"
 
 [features]
 log = []
-sol-log = ["log"]
+trz-log = ["log"]
 
 [dependencies]
 trezoa-program = ">=1.18.11,<=2"
@@ -19,7 +19,7 @@ thiserror = "1.0.63"
 [dev-dependencies]
 rand_distr = "0.4.3"
 rand = "0.8"
-spl-merkle-tree-reference = { version = "0.1.0", path = "../merkle-tree-reference" }
+tpl-merkle-tree-reference = { version = "0.1.0", path = "../merkle-tree-reference" }
 tokio = { version = "1.39", features = ["full"] }
 
 [lib]

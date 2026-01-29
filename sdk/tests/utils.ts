@@ -1,4 +1,4 @@
-import { AnchorProvider } from '@coral-xyz/trezoa';
+import { AnchorProvider } from '@trezoa-xyz/trezoa';
 import { ComputeBudgetProgram, Connection,Keypair, SendTransactionError, Signer, Transaction, TransactionInstruction } from '@trezoa/web3.js';
 import * as crypto from 'crypto';
 

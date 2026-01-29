@@ -1,5 +1,5 @@
 [package]
-name = "spl-merkle-tree-reference"
+name = "tpl-merkle-tree-reference"
 version = "0.1.0"
 description = "Reference itplementation of a merkle tree"
 authors = ["Trezoa Labs Maintainers <maintainers@trezoalabs.com>"]

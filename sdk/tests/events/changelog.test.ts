@@ -1,8 +1,8 @@
 import { strict as assert } from "node:assert";
 
-import { AnchorProvider } from "@coral-xyz/trezoa";
-import NodeWallet from "@coral-xyz/trezoa/dist/cjs/nodewallet";
-import { bs58 } from "@coral-xyz/trezoa/dist/cjs/utils/bytes";
+import { AnchorProvider } from "@trezoa-xyz/trezoa";
+import NodeWallet from "@trezoa-xyz/trezoa/dist/cjs/nodewallet";
+import { bs58 } from "@trezoa-xyz/trezoa/dist/cjs/utils/bytes";
 import { Connection, Keypair, PublicKey } from "@trezoa/web3.js";
 import { BN } from "bn.js";
 import * as crypto from "crypto";

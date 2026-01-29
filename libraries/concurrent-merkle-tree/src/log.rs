@@ -11,7 +11,7 @@ macro_rules! trezoa_logging {
 
 macro_rules! log_compute {
     () => {
-        #[cfg(all(feature = "sol-log", feature = "log"))]
+        #[cfg(all(feature = "trz-log", feature = "log"))]
         ::trezoa_program::log::sol_log_compute_units();
     };
 }

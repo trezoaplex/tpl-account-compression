@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 
-import { AnchorProvider } from '@coral-xyz/trezoa';
-import NodeWallet from '@coral-xyz/trezoa/dist/cjs/nodewallet';
+import { AnchorProvider } from '@trezoa-xyz/trezoa';
+import NodeWallet from '@trezoa-xyz/trezoa/dist/cjs/nodewallet';
 import { Connection, Keypair, PublicKey } from '@trezoa/web3.js';
 
 import { ALL_DEPTH_SIZE_PAIRS, ConcurrentMerkleTreeAccount, getConcurrentMerkleTreeAccountSize } from '../../src';
