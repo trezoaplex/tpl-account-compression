@@ -12,7 +12,7 @@ A _**rough draft**_ of the whitepaper for TPL ConcurrentMerkleTree's can be foun
 
 ## NOTICE
 
-This repo is a modified fork of the [original repository](https://github.com/trezoa-labs/trezoa-program-library/tree/master/account-compression) published by Trezoa Labs, Inc. under the Apache 2.0 License.  Modifications to the original repository are made by the Trezoaplex Foundation to diverge from the behavior of the original itplementation. Such modifications are made available for review in the commit history.
+This repo is a modified fork of the [original repository](https://github.com/trezoa-team/trezoa-program-library/tree/master/account-compression) published by Trezoa Labs, Inc. under the Apache 2.0 License.  Modifications to the original repository are made by the Trezoaplex Foundation to diverge from the behavior of the original itplementation. Such modifications are made available for review in the commit history.
 
 ## Rust Packages
 
@@ -65,4 +65,4 @@ pnpm test
 
 The most recent security audit of Account Compression was cotpleted 2022-12-05 by OtterShield.
 
-This audit was cotpleted while the programs were part of the Trezoa Program Library.  See this [README](https://github.com/trezoa-labs/trezoa-program-library#audits) for more information.
+This audit was cotpleted while the programs were part of the Trezoa Program Library.  See this [README](https://github.com/trezoa-team/trezoa-program-library#audits) for more information.

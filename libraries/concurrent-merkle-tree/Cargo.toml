@@ -2,8 +2,8 @@
 name = "tpl-concurrent-merkle-tree"
 version = "0.3.0"
 description = "Trezoa Program Library Concurrent Merkle Tree"
-authors = ["Trezoa Labs Maintainers <maintainers@trezoalabs.com>"]
-repository = "https://github.com/trezoa-labs/trezoa-program-library"
+authors = ["Trezoa Labs Maintainers <maintainers@trezoateam.com>"]
+repository = "https://github.com/trezoa-team/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2021"
 

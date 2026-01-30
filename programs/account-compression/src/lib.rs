@@ -367,7 +367,7 @@ pub mod tpl_account_compression {
     ///
     /// Learn more about TPL
     /// ConcurrentMerkleTree
-    /// [here](https://github.com/trezoa-labs/trezoa-program-library/tree/master/libraries/concurrent-merkle-tree)
+    /// [here](https://github.com/trezoa-team/trezoa-program-library/tree/master/libraries/concurrent-merkle-tree)
     pub fn append(ctx: Context<Modify>, leaf: [u8; 32]) -> Result<()> {
         require_eq!(
             *ctx.accounts.merkle_tree.owner,

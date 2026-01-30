@@ -1,7 +1,7 @@
 # `@trezoaplex-foundation/tpl-account-compression`
 
 A TypeScript library for interacting with TPL Account Compression and TPL NoOp. 
-For more information, see the full [Trezoa account compression SDK documentation](https://trezoa-labs.github.io/trezoa-program-library/account-compression/sdk/).
+For more information, see the full [Trezoa account compression SDK documentation](https://trezoa-team.github.io/trezoa-program-library/account-compression/sdk/).
 
 ## Install
 

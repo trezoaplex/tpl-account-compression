@@ -6,7 +6,7 @@ address = "mnoopTCrg4p8ry25e4bcWA9XZjbNjMTfgYVGGEdRsf3"
 program = "./target/deploy/wrapper.so"
 
 [registry]
-url = "https://trezoa.projectserum.com"
+url = "https://trezoa.trezoaserum.com"
 
 [provider]
 cluster = "localnet"
